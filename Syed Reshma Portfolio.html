@@ -1,0 +1,402 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Syed Reshma Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a quiet single column. A mono label rail on the left names each section, content on the right; stacks on phones. Boldness lives in the latency bars. */
+:root {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --fg: #101C26;
+  --muted: #52626F;
+  --line: #D5DDE3;
+  --accent: #0B6E73;
+  --accent-soft: #DCEFF0;
+  --bar-slow: #9AA9B4;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C141A;
+    --surface: #131E26;
+    --fg: #E6EEF3;
+    --muted: #93A5B2;
+    --line: #243543;
+    --accent: #4CC3C3;
+    --accent-soft: #123036;
+    --bar-slow: #4A5E6C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C141A;
+  --surface: #131E26;
+  --fg: #E6EEF3;
+  --muted: #93A5B2;
+  --line: #243543;
+  --accent: #4CC3C3;
+  --accent-soft: #123036;
+  --bar-slow: #4A5E6C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 0;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* header */
+.top { padding-block: 20px; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+.mark { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+
+/* hero */
+.hero { padding-block: 64px 48px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.lead { max-width: 62ch; font-size: 1.1rem; color: var(--fg); margin: 0 0 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 40px; padding: 0; list-style: none; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 500; font-size: 0.95rem;
+  padding: 9px 16px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn.primary:hover { color: var(--bg); filter: brightness(1.08); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 24px; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
+.facts div { min-width: 0; }
+.facts dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* sections */
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px 40px; }
+.label { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 6px 0 0; }
+h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+p { margin: 0 0 12px; }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+ul.plain li::marker { color: var(--muted); }
+.meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 4px 0 0; }
+
+.job { padding-bottom: 32px; }
+.job + .job { padding-top: 32px; border-top: 1px solid var(--line); }
+.job:last-child { padding-bottom: 0; }
+.job header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.stream { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin: 16px 0 8px; }
+
+/* projects */
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.project + .project { margin-top: 20px; }
+.project header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; padding: 0; list-style: none; }
+.tags li { font-family: var(--font-mono); font-size: 0.74rem; padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+
+.bench { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.bench h4 { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin: 0 0 14px; }
+.bar { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) 64px; align-items: center; gap: 12px; margin-top: 10px; font-size: 0.88rem; }
+.bar .track { height: 14px; }
+.bar .fill { display: block; height: 100%; border-radius: 3px; background: var(--bar-slow); min-width: 3px; }
+.bar.fast .fill { background: var(--accent); }
+.bar .val { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.bench .note { font-size: 0.8rem; color: var(--muted); margin: 14px 0 0; }
+
+/* skills */
+.skills { display: grid; margin: 0; }
+.skills > div { display: grid; grid-template-columns: minmax(130px, 220px) minmax(0, 1fr); gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--line); }
+.skills > div:first-child { border-top: 0; padding-top: 0; }
+.skills dt { font-weight: 600; font-size: 0.92rem; }
+.skills dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.entry + .entry { margin-top: 20px; }
+
+/* contact */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 20px; }
+.mail code { font-family: var(--font-mono); font-size: 1rem; user-select: all; padding: 6px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; }
+.status { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); min-height: 1.2em; }
+
+footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hero { padding-block: 40px 32px; }
+  .skills > div { grid-template-columns: minmax(0, 1fr); }
+  .project { padding: 18px; }
+  .bar { grid-template-columns: minmax(0, 1fr) 56px; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  .bar .name { grid-column: 1; }
+  .bar .val { grid-column: 2; grid-row: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: border-color .15s, color .15s, filter .15s; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <span class="mark">Syed Reshma</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Software Engineer · Python backend, APIs &amp; data systems</p>
+    <h1>Syed Reshma</h1>
+    <p class="lead">I build Python backends, background-job systems and search that stay fast under load. Over 2.5 years I have shipped REST APIs with JWT and role-based access control, Celery and Redis pipelines, automation that turned a 3-hour metadata review into 30 minutes, and LLM-based RAG pipelines that cut hallucinations by 40%+ in internal evaluations.</p>
+    <ul class="links">
+      <li><a class="btn primary" href="#contact">Get in touch</a></li>
+      <li><a class="btn" href="https://github.com/ReshmaSyed123" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="btn" href="https://linkedin.com/in/reshma-syed-994634215" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <dl class="facts">
+      <div><dt>Experience</dt><dd>2.5+ years</dd></div>
+      <div><dt>Problems solved</dt><dd>250+</dd></div>
+      <div><dt>Automated tests</dt><dd>267</dd></div>
+      <div><dt>Manual review</dt><dd>3 h → 30 min</dd></div>
+      <div><dt>Hallucinations</dt><dd>40%+ lower</dd></div>
+    </dl>
+  </div>
+
+  <section id="experience">
+    <div class="wrap row">
+      <p class="label">Experience</p>
+      <div>
+        <h2>Cognizant, Dec 2023 to Jun 2026</h2>
+
+        <article class="job">
+          <header>
+            <h3>Programmer Analyst</h3>
+            <p class="meta">Dec 2023 – Jun 2026</p>
+          </header>
+
+          <p class="stream">Warner Bros (Turner): Title Deduplication &amp; Metadata Quality</p>
+          <ul class="plain">
+            <li>Wrote Python utilities (Pandas, OpenPyXL) that validate and deduplicate titles automatically, cutting a manual metadata review from about 3 hours to 30 minutes (83%).</li>
+            <li>Automated validation and transformation of Series, Seasons and Episodes metadata, improving accuracy and removing manual errors. Checked identifiers (IMDb IDs, Discovery IDs, MPM numbers) against Reltio MDM to keep master data consistent.</li>
+            <li>Built scraping tools (Selenium, BeautifulSoup, Requests) to validate IMDb metadata at scale. Handled production support and issue triage for these utilities, and wrote and maintained their documentation.</li>
+          </ul>
+
+          <p class="stream">AIG: Syn-GenAI SDLC Implementation</p>
+          <ul class="plain">
+            <li>Brought the hallucination rate down by 40%+ in internal evaluations of an enterprise generative AI (RAG) solution by testing and tuning the LLM prompts, retrieval and context selection (Python, LangChain, GPT-4).</li>
+            <li>Built the pipelines that ingest and index enterprise knowledge-base documents, using Recursive Character Text Splitter, OpenAI embeddings, FAISS and ChromaDB.</li>
+            <li>Prototyped AI agent workflows with CrewAI for internal use cases, working out the scope independently from loosely defined requirements.</li>
+            <li>Took part in peer code reviews, reviewing teammates' code and giving feedback, as part of Agile development with cross-functional engineers.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Programmer Analyst Trainee</h3>
+            <p class="meta">Sep 2023 – Nov 2023</p>
+          </header>
+          <ul class="plain">
+            <li>Built ETL workflows in Informatica PowerCenter that pull data from several enterprise sources, and tuned the transformations for performance.</li>
+            <li>Used Informatica MDM and SQL to clean and match records and create golden records.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap row">
+      <p class="label">Projects</p>
+      <div>
+        <h2>Things I built and tested myself</h2>
+
+        <article class="project">
+          <header>
+            <h3>Enterprise Knowledge &amp; IT Service Management Platform</h3>
+            <a href="https://github.com/ReshmaSyed123/Enterprise-knowledge-and-IT-service-management-platform" target="_blank" rel="noopener">View on GitHub</a>
+          </header>
+          <p>A Django REST backend for IT ticketing and knowledge management, with hybrid keyword and semantic search.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Django</li><li>DRF</li><li>PostgreSQL</li><li>pgvector</li><li>Celery</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li><li>AWS</li>
+          </ul>
+
+          <figure class="bench" style="margin-inline:0" aria-label="Search latency comparison">
+            <h4>Search latency, 10K articles / 24K chunks</h4>
+            <div class="bar"><span class="name">p50, no indexes</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">184 ms</span></div>
+            <div class="bar fast"><span class="name">p50, with indexes</span><span class="track"><span class="fill" style="width:6.5%"></span></span><span class="val">12 ms</span></div>
+            <div class="bar fast"><span class="name">Redis cache hit</span><span class="track"><span class="fill" style="width:1.1%"></span></span><span class="val">&lt; 2 ms</span></div>
+            <p class="note">Bars are drawn to the same scale. Indexing made search 15× faster.</p>
+          </figure>
+
+          <ul class="plain">
+            <li>Role-based access control (employee, agent, manager, admin), JWT authentication, SLA workflows with automatic priority escalation, and an append-only audit log written in the same transaction as each change.</li>
+            <li>Celery + Redis background pipelines for SLA monitoring, notifications and document indexing, with exponential-backoff retries, idempotent tasks, a dead-letter table with admin re-queue, and a transactional outbox so emails survive broker or SMTP outages.</li>
+            <li>Hybrid search combining PostgreSQL full-text search (GIN) and pgvector semantic search (HNSW) with Reciprocal Rank Fusion, plus pagination, query optimization and Redis caching.</li>
+            <li>267 automated unit, API and integration tests run against PostgreSQL in GitHub Actions CI. Multi-stage non-root Docker image, structured JSON logging with request tracing into Celery tasks, liveness and readiness health checks, and AWS ECS deployment configuration prepared.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>Speech Emotion Recognition</h3>
+            <a href="https://github.com/ReshmaSyed123/Speech_emotin_Recognisation" target="_blank" rel="noopener">View on GitHub</a>
+          </header>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li><li>Librosa</li><li>Machine Learning</li><li>RAVDESS</li>
+          </ul>
+          <ul class="plain">
+            <li>A machine learning pipeline that classifies emotions from speech on the RAVDESS dataset: audio preprocessing, Librosa feature extraction (MFCC, Chroma, Mel spectrogram), model training and evaluation.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap row">
+      <p class="label">Skills</p>
+      <div>
+        <h2>Tools I work with</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Python, Java, SQL, C</dd></div>
+          <div><dt>Data structures &amp; algorithms</dt><dd>Arrays, strings, binary search, linked lists, trees, graphs, heaps, dynamic programming (250+ problems solved)</dd></div>
+          <div><dt>Backend &amp; APIs</dt><dd>Django, Django REST Framework, FastAPI, REST APIs, SQLAlchemy</dd></div>
+          <div><dt>Backend security</dt><dd>JWT authentication, authorization (RBAC), audit logging</dd></div>
+          <div><dt>Search &amp; retrieval</dt><dd>Information retrieval, semantic search, hybrid search, vector search, embeddings, FAISS</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL (GIN indexing, pgvector), MongoDB, SQLite, Redis, ChromaDB, vector databases</dd></div>
+          <div><dt>Async &amp; distributed</dt><dd>Celery, Redis, async programming, caching</dd></div>
+          <div><dt>Cloud &amp; DevOps</dt><dd>AWS, Google Cloud Platform (GCP), Docker, CI/CD (GitHub Actions), Git</dd></div>
+          <div><dt>Generative AI &amp; LLMs</dt><dd>RAG, NLP, LLMs, OpenAI API / GPT-4, LangChain, CrewAI (AI agents), MCP, embeddings, FAISS, ChromaDB</dd></div>
+          <div><dt>Data engineering &amp; ML</dt><dd>Pandas, OpenPyXL, ETL, Informatica PowerCenter, Informatica MDM, scikit-learn</dd></div>
+          <div><dt>Automation &amp; scraping</dt><dd>Selenium, BeautifulSoup, Requests</dd></div>
+          <div><dt>Testing</dt><dd>Pytest, unit testing, integration testing, API testing</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap row">
+      <p class="label">Education</p>
+      <div>
+        <h2>Education, certifications &amp; publication</h2>
+
+        <div class="entry">
+          <h3>B.Tech in Information Technology</h3>
+          <p class="meta">Vasireddy Venkatadri Institute of Technology · June 2019 – April 2023</p>
+          <p>Coursework: Machine Learning, Data Structures &amp; Algorithms, Database Management Systems, Operating Systems, Unix &amp; Shell Scripting, Cloud Computing.</p>
+        </div>
+
+        <div class="entry">
+          <h3>Certifications</h3>
+          <ul class="plain" style="margin-top:8px">
+            <li>AWS Certified Solutions Architect – Associate</li>
+            <li>Google Cloud Architecture</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Publication</h3>
+          <p class="meta">IJIEMR · April 2023</p>
+          <p><a href="https://ijiemr.org/downloads/paper/Volume-12/alzheimers-and-brain-tumor-detection-using-convolutional-neural-network" target="_blank" rel="noopener">Alzheimer's and Brain Tumour Detection Using Convolution Neural Network</a>, International Journal of Innovations in Engineering Management and Research. Co-authors: MD. Shakeel Ahmed, Syed Reshma, Thummeti Sri Naga Sujitha, Valamala Revathi. My contribution: research documentation and manuscript preparation.</p>
+        </div>
+
+        <div class="entry">
+          <h3>Community service</h3>
+          <ul class="plain" style="margin-top:8px">
+            <li><strong>Cognizant Dheya Outreach Program, Teacher Volunteer:</strong> mentored underprivileged students in online sessions for competitive exam preparation, and guided them on syllabus, study strategies and scholarship opportunities.</li>
+            <li><strong>Cognizant Outreach Program:</strong> helped create educational learning kits for government schools to support foundational learning.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap row">
+      <p class="label">Contact</p>
+      <div>
+        <h2>Let's talk about a backend or data role</h2>
+        <div class="mail">
+          <code id="mail-text">sjilani476@gmail.com</code>
+          <button class="btn" id="copy-mail" type="button">Copy email</button>
+          <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <ul class="links" style="margin:0">
+          <li><a class="btn" href="https://linkedin.com/in/reshma-syed-994634215" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="btn" href="https://github.com/ReshmaSyed123" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Syed Reshma · Software Engineer · Last updated November 2026</div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-mail");
+  var text = document.getElementById("mail-text");
+  var status = document.getElementById("copy-status");
+  function done(msg) {
+    status.textContent = msg;
+    setTimeout(function () { status.textContent = ""; }, 2500);
+  }
+  function selectText() {
+    var r = document.createRange();
+    r.selectNodeContents(text);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  btn.addEventListener("click", function () {
+    var value = text.textContent.trim();
+    try {
+      navigator.clipboard.writeText(value).then(
+        function () { done("Copied"); },
+        function () { selectText(); done("Selected, press copy"); }
+      );
+    } catch (e) {
+      selectText();
+      done("Selected, press copy");
+    }
+  });
+})();
+</script>
+
+</body></html>
